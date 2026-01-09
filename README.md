@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ Arbitrum Flash Arb Scanner (MEV)
 
-## Getting Started
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Strategy: Spatial Arbitrage](https://img.shields.io/badge/Strategy-Spatial_Arbitrage-red)
+![Network: Arbitrum Mainnet](https://img.shields.io/badge/Network-Arbitrum-blue)
 
-First, run the development server:
+A real-time **MEV (Maximal Extractable Value)** interface that scans 5 Major DEXs on Arbitrum to identify profitable Flash Loan opportunities.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🤖 Capabilities
+- **Multi-DEX Scanning:** Monitors Uniswap V3, SushiSwap V2, Camelot (Algebra), PancakeSwap V3, and Ramses CL simultaneously.
+- **Protocol Agnostic:** Adapts logic for Standard AMMs (V2) vs Concentrated Liquidity (V3/Algebra).
+- **Profit Calculation:** Instantly calculates the spread between the lowest ask and highest bid to trigger potential Flash Loans.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
+- **Frontend:** Next.js 15, TailwindCSS, Lucide React
+- **Blockchain I/O:** Viem (Low-level RPC interaction)
+- **Data Source:** Alchemy Node API (Arbitrum Mainnet)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📦 Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/brainwash2/alchemy-arbitrage-scanner.git
+    cd alchemy-arbitrage-scanner
+    ```
 
-## Learn More
+2.  **Install Dependencies**
+    ```bash
+    npm install --legacy-peer-deps
+    ```
 
-To learn more about Next.js, take a look at the following resources:
+3.  **Environment Setup**
+    Create `.env.local`:
+    ```bash
+    NEXT_PUBLIC_ALCHEMY_API_KEY=your_alchemy_key
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4.  **Run Locally**
+    ```bash
+    npm run dev
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Built as Project #3 of the Web3 Architecture Series.*
